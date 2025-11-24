@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Micro Dungeon Crawler</title>
+  <meta name="description" content="Procedural roguelike prototype with slash / thrust / block combat loops." />
+  <style>
+    :root {
+      --bg: #050608;
+      --panel: #0f141b;
+      --muted: rgba(248, 249, 252, 0.65);
+      --accent: #70f3ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, rgba(4, 9, 16, 0.9), var(--bg));
+      color: #f8f9fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    main {
+      width: min(840px, 100%);
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      padding: clamp(1.5rem, 5vw, 3rem);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    section + section {
+      margin-top: 1.75rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    code {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.15rem 0.35rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+
+    ol, ul {
+      padding-left: 1.4rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover,
+    a:focus-visible {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="pill">Roguelike Prototype</span>
+    <h1>Micro Dungeon Crawler</h1>
+    <p>
+      This directory houses the React + PixiJS prototype for the Micro Dungeon Crawler campaign. The production client is bundled with Vite and
+      streamed via a Node / tRPC command server. The live game is currently disabled, but you can run the developer build locally with the steps below.
+    </p>
+
+    <section>
+      <h2>Quick Start</h2>
+      <ol>
+        <li><code>cd html/games/micro-crawl</code></li>
+        <li><code>pnpm install</code> (Node 18+)</li>
+        <li>Copy <code>.env.example</code> ➜ <code>.env</code> and fill in the API keys</li>
+        <li><code>pnpm dev</code> to run the combined API + Vite dev server</li>
+        <li><code>pnpm build && pnpm preview</code> for a production preview</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>More Details</h2>
+      <p>
+        See <a href="/games/micro-crawl/README.md">README.md</a> for combat logic, content pipeline, and hosting instructions. You can also
+        run the shipping wrapper via <code>./start.sh</code> which bootstraps the PNPM workspaces and watcher scripts used in the deployment cluster.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
