@@ -1,173 +1,66 @@
 # Micro Dungeon Crawler
 
-A procedurally generated roguelike dungeon crawler with slash-thrust-block combat mechanics.
-
-## About
-
-Descend into procedurally generated dungeons, battle monsters with tactical combat, collect loot, and defeat the boss. Every run is different with randomized layouts, enemies, and items.
-
-## Features
-
-- Procedural dungeon generation
-- Tactical turn-based combat
-- Slash-thrust-block combat system
-- Loot and equipment system
-- Character progression
-- Boss encounters
-- Permadeath (roguelike)
-- Modern React-based UI
-- Responsive design
+I built this React/TypeScript dungeon-crawler prototype around procedural rooms and turn-based slash/thrust/block combat. Explore a dungeon, collect gold, and defeat the Dungeon Boss to win.
 
 ## Setup
 
-### Prerequisites
+Use Node.js `^20.19.0` or `>=22.12.0`, as required by the locked Vite version, and pnpm. The `packageManager` field in `package.json` pins pnpm 10.4.1.
 
-- Node.js 18+ and npm/pnpm
-- Modern web browser
-
-### Installation
+From the repository root, install the locked dependencies and start Vite:
 
 ```bash
-cd micro-crawl
-npm install    # or: pnpm install
+pnpm install --frozen-lockfile
+VITE_BASE_PATH=/ pnpm dev
 ```
 
-### Development
+Open the local URL printed by Vite. Its configured port is 3000, with a fallback to another port if needed.
+
+## Build and Run
+
+For a site served at the domain root:
 
 ```bash
-npm run dev    # Start development server
+VITE_BASE_PATH=/ pnpm build
+pnpm start
 ```
 
-### Production Build
+The build writes the frontend to `dist/public` and the Express server to `dist/index.js`. The production server uses port 3000 unless `PORT` is set. To preview the frontend build with Vite, use `pnpm preview`.
+
+### Base Paths
+
+Without an override, Vite uses `/games/<repository-directory-name>/`. `VITE_BASE_PATH` sets the frontend path during development or build. When serving a prefixed build with Express, set `BASE_PATH` to the same prefix:
 
 ```bash
-npm run build  # Build for production
-npm run preview # Preview build
+VITE_BASE_PATH=/games/micro-crawl/ pnpm build
+BASE_PATH=/games/micro-crawl pnpm start
 ```
+
+Open `/games/micro-crawl/` on the server. Include the trailing slash in `VITE_BASE_PATH`; the server prefix can omit it. Set the frontend path when building, since changing `BASE_PATH` alone does not rebuild asset URLs.
 
 ## How to Play
 
-1. **Start a Run**
-   - Create or select character class
-   - Begin at dungeon entrance
+- Start an adventure from the home screen. Each run has 5 to 10 connected rooms, including one boss.
+- Click or tap a connected room, or press **1-9** to choose its position in the current room's connection list.
+- In combat, use **Q/1** for slash, **W/2** for thrust, or **E/3** for block. The combat buttons also work with a mouse or touch.
+- Slash beats thrust, thrust beats block, and block beats slash. A win deals 20 damage to the enemy, a loss costs 15 health, and a tie deals no damage.
+- Collect gold for points, survive traps and enemies, and defeat the Dungeon Boss to win. Death ends the run.
+- Use the Restart button for a new run, or press **R** after the game ends.
+- Submit a qualifying score to the local top-10 leaderboard. Scores are stored in this browser's local storage.
 
-2. **Navigate Dungeons**
-   - Use WASD or arrow keys to move
-   - Explore rooms and corridors
-   - Find stairs to descend deeper
+## Current Limits
 
-3. **Combat**
-   - **Slash**: Quick attack, moderate damage
-   - **Thrust**: Powerful attack, slower
-   - **Block**: Reduce incoming damage, recover stamina
-   - Manage health and stamina carefully
+This is a single-dungeon prototype. There are no character classes, stamina, equipment, inventory, additional floors, or persistent upgrades. Movement follows room connections rather than WASD or arrow keys. Runs are held in React context and are not saved across page reloads; leaderboard entries remain local to the browser rather than syncing to a server.
 
-4. **Loot & Progression**
-   - Collect weapons, armor, and consumables
-   - Upgrade equipment
-   - Find rare artifacts
+## Checks
 
-5. **Boss Fight**
-   - Reach the final floor
-   - Defeat the boss to win
-   - Unlock new content
-
-6. **Death & Restart**
-   - Permadeath: death ends the run
-   - Unlock persistent upgrades
-   - Try new strategies
-
-## Game Mechanics
-
-### Combat System
-
-- **Slash**: Fast, moderate damage, low stamina cost
-- **Thrust**: Slow, high damage, high stamina cost
-- **Block**: Reduces damage, regenerates stamina
-- **Stamina**: Required for all actions, regenerates slowly
-- **Positioning**: Tactical movement matters
-
-### Character Stats
-
-- **Health (HP)**: Damage capacity
-- **Stamina**: Action resource
-- **Attack**: Base damage output
-- **Defense**: Damage reduction
-- **Speed**: Turn order and dodge chance
-
-### Dungeon Generation
-
-- Randomly generated each run
-- Progressive difficulty by floor
-- Secret rooms and treasure vaults
-- Environmental hazards
-- Boss room on final floor
-
-### Loot System
-
-- Weapons: Swords, axes, spears, bows
-- Armor: Helms, chest pieces, boots
-- Consumables: Potions, scrolls, food
-- Artifacts: Unique powerful items
-
-## Controls
-
-### Movement
-- **WASD** or **Arrow Keys**: Move character
-- **Click**: Move to tile (if pathfinding enabled)
-
-### Combat
-- **1 or Z**: Slash attack
-- **2 or X**: Thrust attack
-- **3 or C**: Block
-- **Space**: Wait/skip turn
-
-### Interface
-- **I**: Open inventory
-- **C**: Character sheet
-- **Esc**: Pause menu
-
-## Technical Stack
-
-- **Frontend**: React 18, TypeScript
-- **State Management**: Zustand
-- **Rendering**: HTML Canvas or SVG
-- **Procedural Generation**: Custom algorithms
-- **Build**: Vite
-- **Styling**: Tailwind CSS
-
-## Browser Compatibility
-
-- Chrome/Edge 100+
-- Firefox 95+
-- Safari 15+
-
-## File Structure
-
-```
-micro-crawl/
-├── client/           # React frontend
-│   ├── src/
-│   │   ├── components/
-│   │   ├── engine/      # Game engine
-│   │   ├── generation/  # Dungeon gen
-│   │   └── combat/      # Combat system
-│   ├── public/
-│   └── index.html
-├── dist/            # Production build
-├── package.json
-└── README.md        # This file
+```bash
+pnpm check
+pnpm test
+pnpm build
 ```
 
-## Tips
+The dungeon-generation test checks 100 reproducible layouts for each supported room count, including boss presence and reachability from the start room.
 
-- Block to recover stamina before big attacks
-- Don't rush into rooms blindly
-- Save powerful items for boss fights
-- Balance offense and defense equipment
-- Learn enemy attack patterns
-- Explore thoroughly for secrets
+## License
 
-## Credits
-
-Created by Luke Steuber
+[MIT](LICENSE).
