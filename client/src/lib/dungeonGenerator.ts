@@ -1,4 +1,4 @@
-import { Room, RoomType } from "@/types/game";
+import { type Room, RoomType } from "../types/game.ts";
 
 /**
  * Generates a random dungeon with rooms arranged in a grid
@@ -115,6 +115,9 @@ export function generateDungeon(): Room[] {
     RoomType.ENEMY,
     RoomType.BOSS,
   ];
+
+  // Keep a boss even when a smaller dungeon truncates the room types.
+  typesToAssign[Math.min(roomCount - 2, typesToAssign.length - 1)] = RoomType.BOSS;
 
   // Shuffle and assign types
   for (let i = 1; i < rooms.length; i++) {
